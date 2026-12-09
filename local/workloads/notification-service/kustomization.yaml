@@ -17,9 +17,12 @@ configMapGenerator:
   - LOG_LEVEL=info
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
-  - CORS_ORIGINS=https://web.badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174
+  - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json
+  - CORS_ORIGINS=https://web.badminton.local,https://badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174
+  - SOCKET_ALLOWED_ORIGINS=https://web.badminton.local,https://badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174
+  - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
   - BOOKING_CORE_URL=http://booking-core:3000
-  - MAILPIT_SMTP_HOST=mailpit
-  - MAILPIT_SMTP_PORT=1025
+  - SMTP_HOST=mailpit
+  - SMTP_PORT=1025
 generatorOptions:
   disableNameSuffixHash: false

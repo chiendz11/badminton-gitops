@@ -95,3 +95,9 @@ spec:
     ports:
     - protocol: TCP
       port: 8000
+  - to:
+    - ipBlock:
+        cidr: 192.0.2.1/32
+    ports:
+    - protocol: TCP
+      port: 6379

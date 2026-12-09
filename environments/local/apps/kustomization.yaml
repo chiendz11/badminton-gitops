@@ -7,13 +7,13 @@ resources:
 - ../../../local/workloads/api-gateway
 - ../../../local/workloads/content-service
 - ../../../local/workloads/identity-service
+- ../../../local/workloads/social-service
+- ../../../local/workloads/notification-service
 - ../../../local/workloads/storage-service
 - ../../../local/workloads/web
 - ../../../local/workloads/admin
 # Enabled once Docker image is published on GHCR:
 # - ../../../local/workloads/commerce-service
-# - ../../../local/workloads/social-service
-# - ../../../local/workloads/notification-service
 images:
 - name: registry.invalid/badminton-local/booking-core
   newName: ghcr.io/chiendz11/badminton-booking-core
@@ -29,13 +29,19 @@ images:
   newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
 - name: registry.invalid/badminton-local/api-gateway
   newName: ghcr.io/chiendz11/badminton-api-gateway
-  newTag: sha-86a43352163ec08cfe2c539363eb6393d80ceb50
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
 - name: registry.invalid/badminton-local/content-service
   newName: ghcr.io/chiendz11/badminton-content-service
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+- name: registry.invalid/badminton-local/social-service
+  newName: ghcr.io/chiendz11/badminton-social-service
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+- name: registry.invalid/badminton-local/notification-service
+  newName: ghcr.io/chiendz11/badminton-notification-service
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
 - name: registry.invalid/badminton-local/storage-service
   newName: ghcr.io/chiendz11/badminton-storage-service
-  newTag: sha-86a43352163ec08cfe2c539363eb6393d80ceb50
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
 - name: registry.invalid/badminton-local/identity-service
   newName: ghcr.io/chiendz11/badminton-identity-service
   newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
@@ -44,7 +50,7 @@ images:
   newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
 - name: registry.invalid/badminton-local/web
   newName: ghcr.io/chiendz11/badminton-web
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
 - name: registry.invalid/badminton-local/admin
   newName: ghcr.io/chiendz11/badminton-admin
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb

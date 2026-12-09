@@ -19,6 +19,7 @@ configMapGenerator:
   - S3_BUCKET=badminton-media-local
   - S3_REGION=ap-southeast-1
   - S3_ENDPOINT=http://localstack.localstack.svc.cluster.local:4566
+  - S3_PRESIGN_ENDPOINT=https://s3.badminton.local
   - S3_FORCE_PATH_STYLE=true
   - S3_PRESIGN_TTL_SECONDS=300
   - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json

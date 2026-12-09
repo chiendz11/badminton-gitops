@@ -19,6 +19,13 @@ spec:
     spec:
       serviceAccountName: ai-service
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: ai-service
         image: registry.invalid/badminton-local/ai-service:NOT_BUILT
@@ -56,3 +63,15 @@ spec:
             memory: 256Mi
           limits:
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}

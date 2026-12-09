@@ -19,25 +19,38 @@ spec:
     spec:
       serviceAccountName: web
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: web
         image: registry.invalid/badminton-local/web:NOT_BUILT
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
-          containerPort: 80
+          containerPort: 8080
         env:
         - name: API_GATEWAY_URL
           value: http://api-gateway.badminton.svc.cluster.local:8081
+        - name: SOCIAL_URL
+          value: http://social-service.badminton.svc.cluster.local:3000
+        - name: NOTIFICATION_URL
+          value: http://notification-service.badminton.svc.cluster.local:3000
+        - name: DNS_RESOLVER
+          value: "10.43.0.10"
         readinessProbe:
           httpGet:
-            path: /
+            path: /health
             port: http
           periodSeconds: 5
           timeoutSeconds: 2
         livenessProbe:
           httpGet:
-            path: /
+            path: /health
             port: http
           periodSeconds: 10
           timeoutSeconds: 2
@@ -47,3 +60,27 @@ spec:
             memory: 64Mi
           limits:
             memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        - name: nginx-cache
+          mountPath: /var/cache/nginx
+        - name: nginx-run
+          mountPath: /var/run
+        - name: nginx-confd
+          mountPath: /etc/nginx/conf.d
+      volumes:
+      - name: tmp
+        emptyDir: {}
+      - name: nginx-cache
+        emptyDir: {}
+      - name: nginx-run
+        emptyDir: {}
+      - name: nginx-confd
+        emptyDir: {}

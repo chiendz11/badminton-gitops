@@ -19,6 +19,13 @@ spec:
     spec:
       serviceAccountName: content-service
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: content-service
         image: registry.invalid/badminton-local/content-service:NOT_BUILT
@@ -32,18 +39,21 @@ spec:
         - secretRef:
             name: content-service-secrets
         startupProbe:
-          tcpSocket:
+          httpGet:
+            path: /health/live
             port: http
           periodSeconds: 5
           timeoutSeconds: 2
           failureThreshold: 30
         readinessProbe:
-          tcpSocket:
+          httpGet:
+            path: /health/ready
             port: http
           periodSeconds: 5
           timeoutSeconds: 2
         livenessProbe:
-          tcpSocket:
+          httpGet:
+            path: /health/live
             port: http
           periodSeconds: 10
           timeoutSeconds: 2
@@ -53,3 +63,15 @@ spec:
             memory: 128Mi
           limits:
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}
