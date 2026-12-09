@@ -46,6 +46,13 @@ spec:
     - protocol: TCP
       port: 443
   - to:
+    - podSelector:
+        matchLabels:
+          app: identity-service
+    ports:
+    - protocol: TCP
+      port: 3000
+  - to:
     - ipBlock:
         cidr: 192.0.2.1/32
     ports:

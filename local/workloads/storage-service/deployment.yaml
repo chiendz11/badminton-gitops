@@ -7,7 +7,7 @@ metadata:
     app: storage-service
     badminton.io/part-of: badminton-local
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: storage-service

@@ -699,7 +699,7 @@ Consumer phải idempotent. Theo dõi queue depth/DLQ/consumer lag.
 
 ## 23. Storage
 
-Secrets Cloudinary qua ExternalSecret. Metadata ở MongoDB.
+Amazon S3 (Production qua IRSA `UNCONFIGURED_STORAGE_SERVICE_ROLE_ARN` + bucket `UNCONFIGURED_MEDIA_BUCKET`; Local qua LocalStack S3 `badminton-media-local`). Metadata ở MongoDB (`MONGODB_URI` qua ExternalSecret).
 
 ## 24. AI service không dùng Argo Workflow/KServe
 
@@ -1373,7 +1373,7 @@ Ví dụ:
 ```text
 badminton/prod/llm
 badminton/prod/payos
-badminton/prod/cloudinary
+badminton/prod/storage-service-runtime
 ```
 
 Không mount PayOS secret vào AI Pod.

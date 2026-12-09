@@ -21,6 +21,9 @@ spec:
     - podSelector:
         matchLabels:
           app: booking-core
+    - podSelector:
+        matchLabels:
+          app: storage-service
     ports:
     - protocol: TCP
       port: 8084
