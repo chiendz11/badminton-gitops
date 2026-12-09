@@ -17,6 +17,11 @@ configMapGenerator:
   - PORT=3000
   - NODE_ENV=production
   - LOG_LEVEL=info
+  - STORAGE_PROVIDER=s3
+  - S3_BUCKET=UNCONFIGURED_MEDIA_BUCKET
+  - S3_REGION=ap-southeast-1
+  - S3_PRESIGN_TTL_SECONDS=300
+  - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com

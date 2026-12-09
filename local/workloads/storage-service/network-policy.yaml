@@ -42,6 +42,23 @@ spec:
     - protocol: TCP
       port: 27017
   - to:
+    - podSelector:
+        matchLabels:
+          app: identity-service
+    ports:
+    - protocol: TCP
+      port: 8084
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: localstack
+      podSelector:
+        matchLabels:
+          app: localstack
+    ports:
+    - protocol: TCP
+      port: 4566
+  - to:
     - ipBlock:
         cidr: 0.0.0.0/0
         except:

@@ -55,6 +55,11 @@ spec:
       manifestTargets:
         kustomize:
           name: registry.invalid/badminton-local/content-service
+    - alias: storage-service
+      imageName: ghcr.io/chiendz11/badminton-storage-service
+      manifestTargets:
+        kustomize:
+          name: registry.invalid/badminton-local/storage-service
     - alias: identity-service
       imageName: ghcr.io/chiendz11/badminton-identity-service
       manifestTargets:
