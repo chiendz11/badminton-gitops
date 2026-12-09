@@ -14,10 +14,19 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+    - namespaceSelector:
+        matchLabels:
           kubernetes.io/metadata.name: monitoring
     - podSelector:
         matchLabels:
           app: api-gateway
+    - podSelector:
+        matchLabels:
+          app: web
+    - podSelector:
+        matchLabels:
+          app: admin
     ports:
     - protocol: TCP
       port: 3000
@@ -62,3 +71,17 @@ spec:
     ports:
     - protocol: TCP
       port: 3000
+  - to:
+    - podSelector:
+        matchLabels:
+          app: identity-service
+    ports:
+    - protocol: TCP
+      port: 8084
+  - to:
+    - podSelector:
+        matchLabels:
+          app: redis
+    ports:
+    - protocol: TCP
+      port: 6379

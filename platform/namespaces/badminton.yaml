@@ -6,3 +6,6 @@ metadata:
     argocd.argoproj.io/sync-options: Prune=false
   labels:
     kubernetes.io/metadata.name: badminton
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

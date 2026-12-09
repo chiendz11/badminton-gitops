@@ -7,7 +7,7 @@ metadata:
     app: notification-service
     badminton.io/part-of: badminton-local
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: notification-service
@@ -19,6 +19,13 @@ spec:
     spec:
       serviceAccountName: notification-service
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: notification-service
         image: registry.invalid/badminton-local/notification-service:NOT_BUILT
@@ -56,3 +63,15 @@ spec:
             memory: 128Mi
           limits:
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}

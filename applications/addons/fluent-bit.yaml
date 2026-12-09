@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: badminton-fluent-bit
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: '-35'
+spec:
+  project: badminton-production
+  source:
+    repoURL: https://aws.github.io/eks-charts
+    chart: aws-for-fluent-bit
+    targetRevision: 0.2.1
+    helm:
+      releaseName: fluent-bit
+      valuesObject:
+        serviceAccount:
+          create: true
+          name: fluent-bit
+          annotations:
+            eks.amazonaws.com/role-arn: UNCONFIGURED_FLUENT_BIT_ROLE_ARN
+        cloudWatchLogs:
+          enabled: true
+          region: ap-southeast-1
+          logGroupName: /badminton/prod/containers
+          logGroupTemplate: /badminton/prod/containers/$kubernetes['namespace_name']
+          logStreamPrefix: fluentbit-
+          autoCreateGroup: true
+          logRetentionDays: 30
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    syncOptions:
+    - ServerSideApply=true
+    retry:
+      limit: 5

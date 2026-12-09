@@ -21,6 +21,12 @@ spec:
     - podSelector:
         matchLabels:
           app: storage-service
+    - podSelector:
+        matchLabels:
+          app: social-service
+    - podSelector:
+        matchLabels:
+          app: notification-service
     ports:
     - protocol: TCP
       port: 3000

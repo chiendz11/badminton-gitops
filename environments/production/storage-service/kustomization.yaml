@@ -20,6 +20,7 @@ configMapGenerator:
   - STORAGE_PROVIDER=s3
   - S3_BUCKET=UNCONFIGURED_MEDIA_BUCKET
   - S3_REGION=ap-southeast-1
+  - S3_PUBLIC_BASE_URL=https://UNCONFIGURED_MEDIA_CDN_DOMAIN
   - S3_PRESIGN_TTL_SECONDS=300
   - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
   - JWT_ISSUER=badminton-identity

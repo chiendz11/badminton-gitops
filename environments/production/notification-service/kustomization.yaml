@@ -19,7 +19,10 @@ configMapGenerator:
   - LOG_LEVEL=info
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
+  - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - SOCKET_ALLOWED_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
   - RABBITMQ_ENDPOINT=UNCONFIGURED_AMQPS_ENDPOINT
   - RABBITMQ_VHOST=/badminton
 generatorOptions:

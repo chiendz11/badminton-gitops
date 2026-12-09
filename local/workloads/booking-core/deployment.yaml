@@ -19,6 +19,13 @@ spec:
     spec:
       serviceAccountName: booking-core
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: booking-core
         image: registry.invalid/badminton-local/booking-core:NOT_BUILT
@@ -56,3 +63,15 @@ spec:
             memory: 256Mi
           limits:
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}

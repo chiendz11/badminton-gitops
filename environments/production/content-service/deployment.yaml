@@ -50,20 +50,20 @@ spec:
             name: content-service-secrets
         startupProbe:
           httpGet:
-            path: /health
+            path: /health/live
             port: http
           periodSeconds: 5
           timeoutSeconds: 2
           failureThreshold: 30
         readinessProbe:
           httpGet:
-            path: /ready
+            path: /health/ready
             port: http
           periodSeconds: 10
           timeoutSeconds: 2
         livenessProbe:
           httpGet:
-            path: /health
+            path: /health/live
             port: http
           periodSeconds: 10
           timeoutSeconds: 2

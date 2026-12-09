@@ -4,9 +4,9 @@ Infrastructure provisions AWS/EKS (`terraform/bootstrap`, `terraform/domain`, `t
 
 ## Production Order
 
-1. `terraform/platform` writes non-secret infrastructure metadata (EKS cluster, VPC, KMS, IRSA roles including `image-updater` and `storage_service`, S3 media bucket, RDS/Valkey/RabbitMQ endpoints, ECR repository URIs, and Secrets Manager ARNs) to AWS SSM Parameter Store (`/badminton/prod/platform-metadata`).
+1. `terraform/platform` writes non-secret infrastructure metadata (EKS cluster, VPC, KMS, IRSA roles including `image-updater`, `storage_service`, `cluster_autoscaler`, `fluent_bit`, S3 media bucket + CloudFront CDN, WAFv2 WebACL, ALB logs bucket, RDS/Valkey/RabbitMQ endpoints, ECR repository URIs, and Secrets Manager ARNs) to AWS SSM Parameter Store (`/badminton/prod/platform-metadata`).
 2. Populate out-of-band AWS Secrets Manager runtime values and `argocd-image-updater-git-creds` (Fine-grained PAT for Image Updater PRs on `chiendz11/badminton-gitops`).
-3. Update placeholder values (`UNCONFIGURED_ROLE_ARN`, `UNCONFIGURED_STORAGE_SERVICE_ROLE_ARN`, `UNCONFIGURED_MEDIA_BUCKET`, `UNCONFIGURED_CLUSTER`, `UNCONFIGURED_VPC`, `UNCONFIGURED_ZONE`, ECR repository URIs, endpoints) in `applications/addons/*.yaml`, `applications/image-updater.yaml`, and `environments/production/*/kustomization.yaml` via reviewed PRs on `main`.
+3. Update placeholder values (`UNCONFIGURED_ROLE_ARN`, `UNCONFIGURED_STORAGE_SERVICE_ROLE_ARN`, `UNCONFIGURED_CLUSTER_AUTOSCALER_ROLE_ARN`, `UNCONFIGURED_FLUENT_BIT_ROLE_ARN`, `UNCONFIGURED_MEDIA_BUCKET`, `UNCONFIGURED_MEDIA_CDN_DOMAIN`, `UNCONFIGURED_WAF_WEB_ACL_ARN`, `UNCONFIGURED_CLUSTER`, `UNCONFIGURED_VPC`, `UNCONFIGURED_ZONE`, ECR repository URIs, endpoints) in `applications/addons/*.yaml`, `applications/image-updater.yaml`, `environments/production/edge/ingress.yaml`, and `environments/production/*/kustomization.yaml` via reviewed PRs on `main`.
 4. Enable `enable_gitops_root = true` in `terraform/argocd` so `badminton-root` reconciles [`applications/`](../applications/).
 
 ## Local (`k3d` + LocalStack + Image Updater)

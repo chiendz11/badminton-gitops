@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: badminton-quota
+  namespace: badminton
+spec:
+  hard:
+    pods: "80"
+    requests.cpu: "10"
+    requests.memory: 16Gi
+    limits.cpu: "24"
+    limits.memory: 32Gi

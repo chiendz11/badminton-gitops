@@ -6,7 +6,10 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: badminton-local-ca
     nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/proxy-body-size: 12m
     nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
+    nginx.ingress.kubernetes.io/proxy-read-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-send-timeout: '3600'
 spec:
   ingressClassName: nginx
   tls:
@@ -39,9 +42,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: social-service
             port:
-              number: 8081
+              number: 3000
+      - path: /notification-socket
+        pathType: Prefix
+        backend:
+          service:
+            name: notification-service
+            port:
+              number: 3000
       - path: /
         pathType: Prefix
         backend:
@@ -70,9 +80,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: social-service
             port:
-              number: 8081
+              number: 3000
+      - path: /notification-socket
+        pathType: Prefix
+        backend:
+          service:
+            name: notification-service
+            port:
+              number: 3000
       - path: /
         pathType: Prefix
         backend:
@@ -101,9 +118,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: social-service
             port:
-              number: 8081
+              number: 3000
+      - path: /notification-socket
+        pathType: Prefix
+        backend:
+          service:
+            name: notification-service
+            port:
+              number: 3000
       - path: /
         pathType: Prefix
         backend:

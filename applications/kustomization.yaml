@@ -18,3 +18,5 @@ resources:
 - addons/load-balancer.yaml
 - addons/external-dns.yaml
 - addons/cert-manager.yaml
+- addons/cluster-autoscaler.yaml
+- addons/fluent-bit.yaml
