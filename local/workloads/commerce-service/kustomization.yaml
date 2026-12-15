@@ -19,5 +19,7 @@ configMapGenerator:
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://web.badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174
+  - IDENTITY_INTERNAL_URL=http://identity-service:8084
+  - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json
 generatorOptions:
   disableNameSuffixHash: false

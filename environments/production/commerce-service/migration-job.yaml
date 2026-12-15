@@ -30,10 +30,8 @@ spec:
       - name: migrate
         image: badminton-commerce-service-migrations
         command:
-        - node
-        - node_modules/prisma/build/index.js
-        - migrate
-        - deploy
+        - pnpm
+        - prisma:migrate:deploy
         envFrom:
         - secretRef:
             name: commerce-service-secrets
