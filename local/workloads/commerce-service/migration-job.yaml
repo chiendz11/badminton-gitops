@@ -26,10 +26,8 @@ spec:
         image: registry.invalid/badminton-local/commerce-service-migrations:NOT_BUILT
         imagePullPolicy: IfNotPresent
         command:
-        - node
-        - node_modules/prisma/build/index.js
-        - migrate
-        - deploy
+        - pnpm
+        - prisma:migrate:deploy
         envFrom:
         - secretRef:
             name: commerce-service-secrets

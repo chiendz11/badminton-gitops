@@ -90,3 +90,13 @@ spec:
       manifestTargets:
         kustomize:
           name: registry.invalid/badminton-local/admin
+    - alias: commerce-service
+      imageName: ghcr.io/chiendz11/badminton-commerce-service
+      manifestTargets:
+        kustomize:
+          name: registry.invalid/badminton-local/commerce-service
+    - alias: commerce-service-migrations
+      imageName: ghcr.io/chiendz11/badminton-commerce-service-migrations
+      manifestTargets:
+        kustomize:
+          name: registry.invalid/badminton-local/commerce-service-migrations
