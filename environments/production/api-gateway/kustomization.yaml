@@ -21,6 +21,8 @@ configMapGenerator:
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
   - IDENTITY_SERVICE_URL=http://identity-service:3000
+  - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
+  - IDENTITY_TOKEN_URL=http://identity-service:3000/oauth/token
   - BOOKING_CORE_URL=http://booking-core:3000
   - COMMERCE_SERVICE_URL=http://commerce-service:3000
   - SOCIAL_SERVICE_URL=http://social-service:3000

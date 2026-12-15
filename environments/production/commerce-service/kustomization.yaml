@@ -23,6 +23,7 @@ configMapGenerator:
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
   - IDENTITY_INTERNAL_URL=http://identity-service:3000
   - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
+  - IDENTITY_TOKEN_URL=http://identity-service:3000/oauth/token
   - RABBITMQ_ENDPOINT=UNCONFIGURED_AMQPS_ENDPOINT
   - RABBITMQ_VHOST=/badminton
 generatorOptions:
