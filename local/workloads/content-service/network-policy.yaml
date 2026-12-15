@@ -51,6 +51,13 @@ spec:
   - to:
     - podSelector:
         matchLabels:
+          app: identity-service
+    ports:
+    - protocol: TCP
+      port: 8084
+  - to:
+    - podSelector:
+        matchLabels:
           app: rabbitmq
     ports:
     - protocol: TCP

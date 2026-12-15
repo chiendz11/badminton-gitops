@@ -24,6 +24,12 @@ spec:
     - podSelector:
         matchLabels:
           app: social-service
+    - podSelector:
+        matchLabels:
+          app: content-service
+    - podSelector:
+        matchLabels:
+          app: notification-service
     ports:
     - protocol: TCP
       port: 3000
@@ -69,3 +75,10 @@ spec:
     ports:
     - protocol: TCP
       port: 443
+  - to:
+    - podSelector:
+        matchLabels:
+          app: identity-service
+    ports:
+    - protocol: TCP
+      port: 3000

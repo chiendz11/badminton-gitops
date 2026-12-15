@@ -33,6 +33,9 @@ spec:
     - podSelector:
         matchLabels:
           app: commerce-service
+    - podSelector:
+        matchLabels:
+          app: content-service
     ports:
     - protocol: TCP
       port: 8084

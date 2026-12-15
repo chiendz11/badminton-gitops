@@ -17,5 +17,8 @@ configMapGenerator:
   - MONGODB_URI=mongodb://mongo:27017/badminton_content
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
+  - BOOKING_CORE_URL=http://booking-core:3000
+  - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json
+  - IDENTITY_TOKEN_URL=http://identity-service:8084/oauth/token
 generatorOptions:
   disableNameSuffixHash: false

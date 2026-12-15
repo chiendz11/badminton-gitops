@@ -20,6 +20,12 @@ spec:
           app: api-gateway
     - podSelector:
         matchLabels:
+          app: booking-core
+    - podSelector:
+        matchLabels:
+          app: content-service
+    - podSelector:
+        matchLabels:
           app: storage-service
     - podSelector:
         matchLabels:

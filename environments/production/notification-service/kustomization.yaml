@@ -20,6 +20,10 @@ configMapGenerator:
   - JWT_ISSUER=badminton-identity
   - JWT_AUDIENCE=badminton-system
   - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
+  - IDENTITY_INTERNAL_URL=http://identity-service:3000
+  - IDENTITY_TOKEN_URL=http://identity-service:3000/oauth/token
+  - BOOKING_CORE_URL=http://booking-core:3000
+  - BOOKING_CORE_INTERNAL_URL=http://booking-core:3000
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
   - SOCKET_ALLOWED_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
   - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
