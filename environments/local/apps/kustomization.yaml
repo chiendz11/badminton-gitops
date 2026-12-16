@@ -20,7 +20,7 @@ images:
   newTag: sha-2677c7b25370b28a43c585ec5616c803d8f781f7
 - name: registry.invalid/badminton-local/booking-core-migrations
   newName: ghcr.io/chiendz11/badminton-booking-core-migrations
-  newTag: sha-2677c7b25370b28a43c585ec5616c803d8f781f7
+  newTag: sha-1b191302e55b8fdd9add0b68de2c125cfc6f8d40
 - name: registry.invalid/badminton-local/ai-service
   newName: ghcr.io/chiendz11/badminton-ai-service
   newTag: sha-2677c7b25370b28a43c585ec5616c803d8f781f7
