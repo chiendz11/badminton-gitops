@@ -25,6 +25,7 @@ configMapGenerator:
   - REDIS_HOST=redis
   - REDIS_PORT=6379
   - BOOKING_CORE_URL=http://booking-core:3000
+  - BOOKING_CORE_INTERNAL_URL=http://booking-core:3000
   - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
 generatorOptions:
   disableNameSuffixHash: false
