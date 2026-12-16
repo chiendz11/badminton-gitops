@@ -7,7 +7,6 @@ resources:
 - deployment.yaml
 - service.yaml
 - external-secret.yaml
-- servicemonitor.yaml
 configMapGenerator:
 - name: keycloak-config
   literals:
