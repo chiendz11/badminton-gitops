@@ -100,3 +100,8 @@ spec:
       manifestTargets:
         kustomize:
           name: registry.invalid/badminton-local/commerce-service-migrations
+    - alias: keycloak
+      imageName: ghcr.io/chiendz11/badminton-keycloak
+      manifestTargets:
+        kustomize:
+          name: registry.invalid/badminton-local/keycloak

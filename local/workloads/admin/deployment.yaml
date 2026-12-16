@@ -40,6 +40,10 @@ spec:
           value: http://notification-service.badminton.svc.cluster.local:3000
         - name: DNS_RESOLVER
           value: "10.43.0.10"
+        - name: OIDC_AUTHORITY
+          value: https://auth.badminton.local/realms/badminton
+        - name: OIDC_CLIENT_ID
+          value: badminton-admin
         readinessProbe:
           httpGet:
             path: /health

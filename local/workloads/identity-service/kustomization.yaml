@@ -15,7 +15,11 @@ configMapGenerator:
   literals:
   - PORT=8084
   - NODE_ENV=production
-  - JWT_ISSUER=badminton-identity
+  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
+  - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs
+  - KEYCLOAK_BASE_URL=http://keycloak.badminton.svc.cluster.local:8080
+  - KEYCLOAK_REALM=badminton
+  - LEGACY_LOCAL_AUTH_ENABLED=false
   - JWT_AUDIENCE=badminton-system
   - COOKIE_SECURE=true
   - TRUST_PROXY=1

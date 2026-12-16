@@ -39,6 +39,7 @@ jobs:
           environments/local/observability
           environments/local/applications
           environments/local/apps
+          local/workloads/keycloak
           local/workloads/commerce-service
           local/workloads/social-service
           local/workloads/notification-service
@@ -55,6 +56,7 @@ jobs:
           base/workloads/storage-service
           base/workloads/web
           environments/production/workloads
+          environments/production/keycloak
           environments/production/edge
           platform/namespaces
           platform/storage

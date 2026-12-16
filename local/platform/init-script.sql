@@ -9,3 +9,7 @@ GRANT ALL PRIVILEGES ON DATABASE identity TO identity;
 CREATE USER commerce WITH ENCRYPTED PASSWORD 'commerce_dev';
 CREATE DATABASE commerce OWNER commerce;
 GRANT ALL PRIVILEGES ON DATABASE commerce TO commerce;
+
+CREATE USER keycloak WITH ENCRYPTED PASSWORD 'keycloak_dev';
+CREATE DATABASE keycloak OWNER keycloak;
+GRANT ALL PRIVILEGES ON DATABASE keycloak TO keycloak;

@@ -22,8 +22,8 @@ configMapGenerator:
   - S3_PRESIGN_ENDPOINT=https://s3.badminton.local
   - S3_FORCE_PATH_STYLE=true
   - S3_PRESIGN_TTL_SECONDS=300
-  - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json
-  - JWT_ISSUER=badminton-identity
+  - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs
+  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://web.badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174
 generatorOptions:

@@ -18,6 +18,7 @@ spec:
     - badminton.local
     - admin.badminton.local
     - api.badminton.local
+    - auth.badminton.local
     - mailpit.badminton.local
     secretName: badminton-local-tls
   rules:
@@ -155,3 +156,13 @@ spec:
             name: mailpit
             port:
               number: 8025
+  - host: auth.badminton.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
+            port:
+              number: 8080

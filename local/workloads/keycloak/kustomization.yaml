@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: badminton
+resources:
+- network-policy.yaml
+- service-account.yaml
+- deployment.yaml
+- service.yaml
+- external-secret.yaml
+- servicemonitor.yaml
+configMapGenerator:
+- name: keycloak-config
+  literals:
+  - KC_DB=postgres
+  - KC_HOSTNAME=https://auth.badminton.local
+  - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
+  - KC_PROXY_HEADERS=xforwarded
+  - KC_HTTP_ENABLED=true
+  - KC_HEALTH_ENABLED=true
+  - KC_METRICS_ENABLED=true
+  - KC_SMTP_HOST=mailpit.badminton.svc.cluster.local
+  - KC_SMTP_PORT=1025
+  - KC_SMTP_FROM=no-reply@badminton.local
+- name: keycloak-realm
+  files:
+  - realm-badminton.json
+generatorOptions:
+  disableNameSuffixHash: false
