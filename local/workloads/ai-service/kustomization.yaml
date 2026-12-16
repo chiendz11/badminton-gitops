@@ -22,6 +22,8 @@ configMapGenerator:
   - AI_OFFLINE=false
   - LLM_BASE_URL=https://api.groq.com/openai/v1
   - LLM_MODEL=openai/gpt-oss-120b
+  - AI_ENABLE_LLM_RESPONDER=true
+  - AI_LLM_RESPONDER_TIMEOUT_SECONDS=5.0
   - PROPOSAL_TTL_SECONDS=300
 generatorOptions:
   disableNameSuffixHash: false
