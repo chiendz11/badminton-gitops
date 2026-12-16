@@ -17,49 +17,49 @@ resources:
 images:
 - name: registry.invalid/badminton-local/booking-core
   newName: ghcr.io/chiendz11/badminton-booking-core
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/booking-core-migrations
   newName: ghcr.io/chiendz11/badminton-booking-core-migrations
-  newTag: sha-bdf0f61825e4aa464e32f3992d1786e3098f0027
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/ai-service
   newName: ghcr.io/chiendz11/badminton-ai-service
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/ai-service-migrations
   newName: ghcr.io/chiendz11/badminton-ai-service
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/api-gateway
   newName: ghcr.io/chiendz11/badminton-api-gateway
-  newTag: sha-09c01b99d318a388ef9f0dbfe6493b84755860da
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/content-service
   newName: ghcr.io/chiendz11/badminton-content-service
-  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/social-service
   newName: ghcr.io/chiendz11/badminton-social-service
-  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/notification-service
   newName: ghcr.io/chiendz11/badminton-notification-service
-  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/storage-service
   newName: ghcr.io/chiendz11/badminton-storage-service
-  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/identity-service
   newName: ghcr.io/chiendz11/badminton-identity-service
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/identity-service-migrations
   newName: ghcr.io/chiendz11/badminton-identity-service-migrations
-  newTag: sha-4192012f110d4c8fa022332770a31e50c4cd07d6
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/web
   newName: ghcr.io/chiendz11/badminton-web
-  newTag: sha-85112ebd165d5061dac771b68f472e093f5666bb
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/admin
   newName: ghcr.io/chiendz11/badminton-admin
-  newTag: sha-09c01b99d318a388ef9f0dbfe6493b84755860da
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/commerce-service
   newName: ghcr.io/chiendz11/badminton-commerce-service
-  newTag: sha-09c01b99d318a388ef9f0dbfe6493b84755860da
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/commerce-service-migrations
   newName: ghcr.io/chiendz11/badminton-commerce-service-migrations
-  newTag: sha-09c01b99d318a388ef9f0dbfe6493b84755860da
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
 - name: registry.invalid/badminton-local/keycloak
   newName: ghcr.io/chiendz11/badminton-keycloak
-  newTag: sha-6046863150dc8c6bce207c4bae765b783676e7ef
+  newTag: sha-5c172aa72405e8ac76d1905a5a5d69da6f6a68af
