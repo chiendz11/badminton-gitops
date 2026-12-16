@@ -22,8 +22,8 @@ configMapGenerator:
   - S3_REGION=ap-southeast-1
   - S3_PUBLIC_BASE_URL=https://UNCONFIGURED_MEDIA_CDN_DOMAIN
   - S3_PRESIGN_TTL_SECONDS=300
-  - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
-  - JWT_ISSUER=badminton-identity
+  - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
+  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
 generatorOptions:

@@ -18,7 +18,11 @@ configMapGenerator:
   - PORT=3000
   - NODE_ENV=production
   - LOG_LEVEL=info
-  - JWT_ISSUER=badminton-identity
+  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
+  - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
+  - KEYCLOAK_BASE_URL=http://keycloak:8080
+  - KEYCLOAK_REALM=badminton
+  - LEGACY_LOCAL_AUTH_ENABLED=false
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
   - REDIS_HOST=UNCONFIGURED_REDIS_HOST

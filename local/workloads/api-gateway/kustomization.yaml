@@ -16,8 +16,8 @@ configMapGenerator:
   - NODE_ENV=development
   - BOOKING_CORE_URL=http://booking-core:3000
   - IDENTITY_SERVICE_URL=http://identity-service:8084
-  - IDENTITY_JWKS_URL=http://identity-service:8084/.well-known/jwks.json
-  - IDENTITY_TOKEN_URL=http://identity-service:8084/oauth/token
+  - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs
+  - IDENTITY_TOKEN_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/token
   - CONTENT_SERVICE_URL=http://content-service:3001
   - CONTENT_UPSTREAM_TIMEOUT_MS=5000
   - COMMERCE_SERVICE_URL=http://commerce-service:3000
@@ -31,7 +31,7 @@ configMapGenerator:
   - RATE_LIMIT_ENABLED=true
   - AI_SERVICE_URL=http://ai-service:8000
   - AI_UPSTREAM_TIMEOUT_MS=45000
-  - JWT_ISSUER=badminton-identity
+  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://web.badminton.local,https://admin.badminton.local,http://localhost:5173,http://localhost:5174,http://localhost:8082,http://localhost:8083,http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:8082,http://127.0.0.1:8083,http://127.0.0.1:18082,http://127.0.0.1:18083
   - TRUST_PROXY=1

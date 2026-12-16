@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+  namespace: badminton
+  labels: &id001
+    app: keycloak
+    app.kubernetes.io/component: runtime
+spec:
+  type: ClusterIP
+  selector: *id001
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+  - name: management
+    port: 9000
+    targetPort: management

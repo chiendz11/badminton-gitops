@@ -17,11 +17,11 @@ configMapGenerator:
   - PORT=3000
   - NODE_ENV=production
   - LOG_LEVEL=info
-  - JWT_ISSUER=badminton-identity
+  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
   - JWT_AUDIENCE=badminton-system
-  - IDENTITY_JWKS_URL=http://identity-service:3000/.well-known/jwks.json
+  - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_INTERNAL_URL=http://identity-service:3000
-  - IDENTITY_TOKEN_URL=http://identity-service:3000/oauth/token
+  - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
   - BOOKING_CORE_URL=http://booking-core:3000
   - BOOKING_CORE_INTERNAL_URL=http://booking-core:3000
   - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com

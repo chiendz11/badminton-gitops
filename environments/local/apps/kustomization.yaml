@@ -13,6 +13,7 @@ resources:
 - ../../../local/workloads/web
 - ../../../local/workloads/admin
 - ../../../local/workloads/commerce-service
+- ../../../local/workloads/keycloak
 images:
 - name: registry.invalid/badminton-local/booking-core
   newName: ghcr.io/chiendz11/badminton-booking-core
@@ -59,3 +60,6 @@ images:
 - name: registry.invalid/badminton-local/commerce-service-migrations
   newName: ghcr.io/chiendz11/badminton-commerce-service-migrations
   newTag: sha-09c01b99d318a388ef9f0dbfe6493b84755860da
+- name: registry.invalid/badminton-local/keycloak
+  newName: ghcr.io/chiendz11/badminton-keycloak
+  newTag: sha-6046863150dc8c6bce207c4bae765b783676e7ef
