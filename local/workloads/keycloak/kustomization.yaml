@@ -12,7 +12,7 @@ configMapGenerator:
 - name: keycloak-config
   literals:
   - KC_DB=postgres
-  - KC_HOSTNAME=https://auth.badminton.local
+  - KC_HOSTNAME=https://localhost
   - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
   - KC_PROXY_HEADERS=xforwarded
   - KC_HTTP_ENABLED=true

@@ -15,7 +15,7 @@ configMapGenerator:
   - CONTENT_PORT=3001
   - NODE_ENV=development
   - MONGODB_URI=mongodb://mongo:27017/badminton_content
-  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
+  - JWT_ISSUER=https://localhost/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - BOOKING_CORE_URL=http://booking-core:3000
   - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs

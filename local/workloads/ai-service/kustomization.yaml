@@ -15,7 +15,7 @@ configMapGenerator:
   literals:
   - APP_ENV=development
   - BOOKING_CORE_URL=http://booking-core:3000
-  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
+  - JWT_ISSUER=https://localhost/realms/badminton
   - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs
   - JWT_AUDIENCE=badminton-system
   - AI_PROVIDER=openai-compatible

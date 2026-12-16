@@ -18,10 +18,10 @@ configMapGenerator:
   - PORT=8000
   - NODE_ENV=production
   - LOG_LEVEL=info
-  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
+  - JWT_ISSUER=https://auth.chienqtdemodeploy.app/realms/badminton
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - JWT_AUDIENCE=badminton-system
-  - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
   - REDIS_HOST=UNCONFIGURED_REDIS_HOST
   - REDIS_PORT=6379
   - REDIS_TLS=true

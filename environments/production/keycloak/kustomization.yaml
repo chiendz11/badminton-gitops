@@ -13,7 +13,7 @@ configMapGenerator:
   namespace: badminton
   literals:
   - KC_DB=postgres
-  - KC_HOSTNAME=https://auth.badminton.example.com
+  - KC_HOSTNAME=https://auth.chienqtdemodeploy.app
   - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
   - KC_PROXY_HEADERS=xforwarded
   - KC_HTTP_ENABLED=true
@@ -21,7 +21,7 @@ configMapGenerator:
   - KC_METRICS_ENABLED=true
   - KC_SMTP_HOST=UNCONFIGURED_SMTP_HOST
   - KC_SMTP_PORT=587
-  - KC_SMTP_FROM=no-reply@badminton.example.com
+  - KC_SMTP_FROM=no-reply@chienqtdemodeploy.app
 - name: keycloak-realm
   namespace: badminton
   files:
