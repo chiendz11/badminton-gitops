@@ -22,7 +22,7 @@ spec:
         registry: txt
         txtOwnerId: badminton-prod
         domainFilters:
-        - badminton.example.com
+        - chienqtdemodeploy.app
         extraArgs:
           aws-zone-type: public
           zone-id-filter: UNCONFIGURED_ZONE

@@ -306,11 +306,7 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "redirectUris": [
-        "https://badminton.local/*",
-        "https://web.badminton.local/*",
-        "https://badminton.example.com/*",
-        "http://localhost:5173/*",
-        "http://localhost:8082/*"
+        "https://chienqtdemodeploy.app/*"
       ],
       "webOrigins": ["+"],
       "attributes": {
@@ -329,10 +325,7 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "redirectUris": [
-        "https://admin.badminton.local/*",
-        "https://admin.badminton.example.com/*",
-        "http://localhost:5174/*",
-        "http://localhost:8083/*"
+        "https://admin.chienqtdemodeploy.app/*"
       ],
       "webOrigins": ["+"],
       "attributes": {

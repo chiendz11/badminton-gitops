@@ -15,7 +15,7 @@ configMapGenerator:
   - PORT=3000
   - NODE_ENV=development
   - LOG_LEVEL=info
-  - JWT_ISSUER=https://auth.badminton.local/realms/badminton
+  - JWT_ISSUER=https://localhost/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - IDENTITY_JWKS_URL=http://keycloak.badminton.svc.cluster.local:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_INTERNAL_URL=http://identity-service:8084

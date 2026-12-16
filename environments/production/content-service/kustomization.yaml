@@ -17,12 +17,12 @@ configMapGenerator:
   - PORT=3000
   - NODE_ENV=production
   - LOG_LEVEL=info
-  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
+  - JWT_ISSUER=https://auth.chienqtdemodeploy.app/realms/badminton
   - JWT_AUDIENCE=badminton-system
   - BOOKING_CORE_URL=http://booking-core:3000
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
-  - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
 generatorOptions:
   disableNameSuffixHash: false
 images:

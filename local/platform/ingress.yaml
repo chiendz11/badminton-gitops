@@ -18,7 +18,7 @@ spec:
     - badminton.local
     - admin.badminton.local
     - api.badminton.local
-    - auth.badminton.local
+    - localhost
     - mailpit.badminton.local
     secretName: badminton-local-tls
   rules:
@@ -156,7 +156,7 @@ spec:
             name: mailpit
             port:
               number: 8025
-  - host: auth.badminton.local
+  - host: localhost
     http:
       paths:
       - path: /

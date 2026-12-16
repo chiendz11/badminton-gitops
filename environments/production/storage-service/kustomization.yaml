@@ -23,9 +23,9 @@ configMapGenerator:
   - S3_PUBLIC_BASE_URL=https://UNCONFIGURED_MEDIA_CDN_DOMAIN
   - S3_PRESIGN_TTL_SECONDS=300
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
-  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
+  - JWT_ISSUER=https://auth.chienqtdemodeploy.app/realms/badminton
   - JWT_AUDIENCE=badminton-system
-  - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
 generatorOptions:
   disableNameSuffixHash: false
 images:

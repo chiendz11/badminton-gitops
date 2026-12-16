@@ -17,9 +17,9 @@ configMapGenerator:
   - PORT=8081
   - NODE_ENV=production
   - LOG_LEVEL=info
-  - JWT_ISSUER=https://auth.badminton.example.com/realms/badminton
+  - JWT_ISSUER=https://auth.chienqtdemodeploy.app/realms/badminton
   - JWT_AUDIENCE=badminton-system
-  - CORS_ORIGINS=https://badminton.example.com,https://admin.badminton.example.com
+  - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
   - IDENTITY_SERVICE_URL=http://identity-service:3000
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
