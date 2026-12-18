@@ -3,6 +3,8 @@ kind: AppProject
 metadata:
   name: badminton-production
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: '-100'
 spec:
   description: Badminton Manager V2 production platform and workloads
   sourceRepos:
@@ -51,6 +53,10 @@ spec:
     kind: IngressClass
   - group: elbv2.k8s.aws
     kind: IngressClassParams
+  - group: apiregistration.k8s.io
+    kind: APIService
+  - group: scheduling.k8s.io
+    kind: PriorityClass
   namespaceResourceWhitelist:
   - group: '*'
     kind: '*'
