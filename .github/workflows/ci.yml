@@ -63,6 +63,7 @@ jobs:
           platform/policies
           platform/external-secrets-config
           platform/secrets
+          platform/image-updater-config
           platform/argocd-monitoring
         )
         mkdir -p "${RUNNER_TEMP}/rendered"
