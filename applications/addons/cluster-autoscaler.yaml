@@ -15,14 +15,14 @@ spec:
       releaseName: cluster-autoscaler
       valuesObject:
         autoDiscovery:
-          clusterName: UNCONFIGURED_CLUSTER
+          clusterName: badminton-prod
         awsRegion: ap-southeast-1
         rbac:
           serviceAccount:
             create: true
             name: cluster-autoscaler
             annotations:
-              eks.amazonaws.com/role-arn: UNCONFIGURED_CLUSTER_AUTOSCALER_ROLE_ARN
+              eks.amazonaws.com/role-arn: arn:aws:iam::805751387723:role/badminton-prod-cluster-autoscaler
         extraArgs:
           balance-similar-node-groups: true
           skip-nodes-with-system-pods: false

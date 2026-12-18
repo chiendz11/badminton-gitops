@@ -24,7 +24,7 @@ configMapGenerator:
   - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
   - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
   - SOCKET_ALLOWED_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
-  - REDIS_HOST=UNCONFIGURED_REDIS_HOST
+  - REDIS_HOST=master.badminton-prod-cache.97kxlf.apse1.cache.amazonaws.com
   - REDIS_PORT=6379
   - REDIS_TLS=true
   - BOOKING_CORE_URL=http://booking-core:3000
@@ -34,5 +34,5 @@ generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-social-service
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/social-service
+  newTag: v1.0.0

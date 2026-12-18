@@ -18,7 +18,7 @@ spec:
           create: true
           name: argocd-image-updater-controller
           annotations:
-            eks.amazonaws.com/role-arn: UNCONFIGURED_IMAGE_UPDATER_ROLE_ARN
+            eks.amazonaws.com/role-arn: arn:aws:iam::805751387723:role/badminton-prod-image-updater
         config:
           gitUser: argocd-image-updater[bot]
           gitEmail: argocd-image-updater@badminton.invalid

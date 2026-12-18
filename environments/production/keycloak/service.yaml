@@ -3,6 +3,9 @@ kind: Service
 metadata:
   name: keycloak
   namespace: badminton
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /realms/badminton
+    alb.ingress.kubernetes.io/success-codes: '200'
   labels: &id001
     app: keycloak
     app.kubernetes.io/component: runtime

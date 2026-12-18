@@ -24,14 +24,14 @@ configMapGenerator:
   - IDENTITY_INTERNAL_URL=http://identity-service:3000
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
-  - RABBITMQ_ENDPOINT=UNCONFIGURED_AMQPS_ENDPOINT
-  - RABBITMQ_VHOST=/badminton
+  - RABBITMQ_ENDPOINT=amqps://b-bbb2a06d-37b0-4468-b102-c06ffcb2c30a.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_VHOST=/
 generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-commerce-service
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/commerce-service
+  newTag: v1.0.0
 - name: badminton-commerce-service-migrations
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/commerce-service-migrations
+  newTag: v1.0.0

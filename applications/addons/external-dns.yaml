@@ -25,12 +25,12 @@ spec:
         - chienqtdemodeploy.app
         extraArgs:
           aws-zone-type: public
-          zone-id-filter: UNCONFIGURED_ZONE
+          zone-id-filter: Z04219293QOIEBXS3RSMD
         serviceAccount:
           create: true
           name: external-dns
           annotations:
-            eks.amazonaws.com/role-arn: UNCONFIGURED_ROLE_ARN
+            eks.amazonaws.com/role-arn: arn:aws:iam::805751387723:role/badminton-prod-external-dns
   destination:
     server: https://kubernetes.default.svc
     namespace: external-dns
