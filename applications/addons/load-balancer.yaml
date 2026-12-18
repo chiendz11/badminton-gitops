@@ -29,9 +29,27 @@ spec:
   syncPolicy:
     syncOptions:
     - ServerSideApply=true
+    - RespectIgnoreDifferences=true
     retry:
       limit: 10
       backoff:
         duration: 5s
         factor: 2
         maxDuration: 3m
+  ignoreDifferences:
+  - group: 
+    kind: Secret
+    name: aws-load-balancer-tls
+    namespace: kube-system
+    jsonPointers:
+    - /data
+  - group: admissionregistration.k8s.io
+    kind: MutatingWebhookConfiguration
+    name: aws-load-balancer-webhook
+    jqPathExpressions:
+    - .webhooks[].clientConfig.caBundle
+  - group: admissionregistration.k8s.io
+    kind: ValidatingWebhookConfiguration
+    name: aws-load-balancer-webhook
+    jqPathExpressions:
+    - .webhooks[].clientConfig.caBundle

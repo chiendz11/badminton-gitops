@@ -40,9 +40,23 @@ spec:
   syncPolicy:
     syncOptions:
     - ServerSideApply=true
+    - RespectIgnoreDifferences=true
     retry:
       limit: 10
       backoff:
         duration: 5s
         factor: 2
         maxDuration: 3m
+  ignoreDifferences:
+  - group: 
+    kind: Secret
+    name: monitoring-grafana
+    namespace: monitoring
+    jsonPointers:
+    - /data
+  - group: apps
+    kind: Deployment
+    name: monitoring-grafana
+    namespace: monitoring
+    jsonPointers:
+    - /spec/template/metadata/annotations
