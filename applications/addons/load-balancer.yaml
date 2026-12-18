@@ -14,15 +14,15 @@ spec:
     helm:
       releaseName: aws-load-balancer-controller
       valuesObject:
-        clusterName: UNCONFIGURED_CLUSTER
+        clusterName: badminton-prod
         region: ap-southeast-1
-        vpcId: UNCONFIGURED_VPC
+        vpcId: vpc-0b5d31006b2776af3
         replicaCount: 2
         serviceAccount:
           create: true
           name: aws-load-balancer-controller
           annotations:
-            eks.amazonaws.com/role-arn: UNCONFIGURED_ROLE_ARN
+            eks.amazonaws.com/role-arn: arn:aws:iam::805751387723:role/badminton-prod-aws-load-balancer-controller
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

@@ -18,7 +18,7 @@ spec:
           create: true
           name: fluent-bit
           annotations:
-            eks.amazonaws.com/role-arn: UNCONFIGURED_FLUENT_BIT_ROLE_ARN
+            eks.amazonaws.com/role-arn: arn:aws:iam::805751387723:role/badminton-prod-fluent-bit
         cloudWatchLogs:
           enabled: true
           region: ap-southeast-1

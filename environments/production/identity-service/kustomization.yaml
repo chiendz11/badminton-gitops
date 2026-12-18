@@ -25,17 +25,17 @@ configMapGenerator:
   - LEGACY_LOCAL_AUTH_ENABLED=false
   - JWT_AUDIENCE=badminton-system
   - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
-  - REDIS_HOST=UNCONFIGURED_REDIS_HOST
+  - REDIS_HOST=master.badminton-prod-cache.97kxlf.apse1.cache.amazonaws.com
   - REDIS_PORT=6379
   - REDIS_TLS=true
-  - RABBITMQ_ENDPOINT=UNCONFIGURED_AMQPS_ENDPOINT
-  - RABBITMQ_VHOST=/badminton
+  - RABBITMQ_ENDPOINT=amqps://b-bbb2a06d-37b0-4468-b102-c06ffcb2c30a.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_VHOST=/
 generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-identity-service
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/identity-service
+  newTag: v1.0.0
 - name: badminton-identity-service-migrations
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/identity-service-migrations
+  newTag: v1.0.0

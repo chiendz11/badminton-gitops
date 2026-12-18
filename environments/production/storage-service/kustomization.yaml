@@ -18,9 +18,9 @@ configMapGenerator:
   - NODE_ENV=production
   - LOG_LEVEL=info
   - STORAGE_PROVIDER=s3
-  - S3_BUCKET=UNCONFIGURED_MEDIA_BUCKET
+  - S3_BUCKET=badminton-prod-media-805751387723-ap-southeast-1
   - S3_REGION=ap-southeast-1
-  - S3_PUBLIC_BASE_URL=https://UNCONFIGURED_MEDIA_CDN_DOMAIN
+  - S3_PUBLIC_BASE_URL=https://dyblifb99sc9a.cloudfront.net
   - S3_PRESIGN_TTL_SECONDS=300
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - JWT_ISSUER=https://auth.chienqtdemodeploy.app/realms/badminton
@@ -30,5 +30,5 @@ generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-storage-service
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/storage-service
+  newTag: v1.0.0

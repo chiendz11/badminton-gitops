@@ -21,7 +21,10 @@
     "port": "${env.KC_SMTP_PORT}",
     "from": "${env.KC_SMTP_FROM}",
     "fromDisplayName": "Đặt Sân 247",
-    "starttls": "false",
+    "auth": "true",
+    "user": "${env.KC_SMTP_USER}",
+    "password": "${env.KC_SMTP_PASSWORD}",
+    "starttls": "true",
     "ssl": "false"
   },
   "roles": {

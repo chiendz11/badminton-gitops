@@ -38,7 +38,7 @@ spec:
       port: 53
   - to:
     - ipBlock:
-        cidr: 192.0.2.1/32
+        cidr: 10.30.0.0/16
     ports:
     - protocol: TCP
       port: 5671
@@ -69,13 +69,13 @@ spec:
       port: 3000
   - to:
     - ipBlock:
-        cidr: 192.0.2.1/32
+        cidr: 10.30.0.0/16
     ports:
     - protocol: TCP
       port: 6379
   - to:
     - ipBlock:
-        cidr: 192.0.2.1/32
+        cidr: 159.143.51.0/24
     ports:
     - protocol: TCP
       port: 27017

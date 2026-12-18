@@ -19,9 +19,9 @@ configMapGenerator:
   - KC_HTTP_ENABLED=true
   - KC_HEALTH_ENABLED=true
   - KC_METRICS_ENABLED=true
-  - KC_SMTP_HOST=UNCONFIGURED_SMTP_HOST
+  - KC_SMTP_HOST=smtp.gmail.com
   - KC_SMTP_PORT=587
-  - KC_SMTP_FROM=no-reply@chienqtdemodeploy.app
+  - KC_SMTP_FROM=buianhchien290405@gmail.com
 - name: keycloak-realm
   namespace: badminton
   files:
@@ -30,5 +30,5 @@ generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-keycloak
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/keycloak
+  newTag: v1.0.0

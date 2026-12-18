@@ -26,5 +26,5 @@ generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-web
-  newName: UNCONFIGURED_IMAGE_REPOSITORY
-  newTag: unreleased
+  newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/web
+  newTag: v1.0.0
