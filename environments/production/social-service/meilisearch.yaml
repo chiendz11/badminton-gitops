@@ -1,0 +1,121 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: meilisearch
+  namespace: badminton
+  labels:
+    app: meilisearch
+    app.kubernetes.io/component: runtime
+spec:
+  type: ClusterIP
+  selector:
+    app: meilisearch
+  ports:
+  - name: http
+    port: 7700
+    targetPort: http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: meilisearch
+  namespace: badminton
+  labels: &id001
+    app: meilisearch
+    app.kubernetes.io/component: runtime
+spec:
+  serviceName: meilisearch
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: meilisearch
+        image: getmeili/meilisearch:v1.10
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 7700
+        env:
+        - name: MEILI_ENV
+          value: production
+        - name: MEILI_NO_ANALYTICS
+          value: "true"
+        - name: MEILI_DB_PATH
+          value: /meili_data/data.ms
+        - name: MEILI_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              name: social-service-secrets
+              key: MEILI_MASTER_KEY
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          timeoutSeconds: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: meili-data
+          mountPath: /meili_data
+  volumeClaimTemplates:
+  - metadata:
+      name: meili-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: gp3
+      resources:
+        requests:
+          storage: 5Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: meilisearch
+  namespace: badminton
+spec:
+  podSelector:
+    matchLabels:
+      app: meilisearch
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: social-service
+    ports:
+    - protocol: TCP
+      port: 7700
+  egress: []
