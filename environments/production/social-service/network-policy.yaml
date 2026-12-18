@@ -80,3 +80,16 @@ spec:
     ports:
     - protocol: TCP
       port: 8080
+  - to:
+    - ipBlock:
+        cidr: 10.30.0.0/16
+    ports:
+    - protocol: TCP
+      port: 5671
+  - to:
+    - podSelector:
+        matchLabels:
+          app: meilisearch
+    ports:
+    - protocol: TCP
+      port: 7700
