@@ -37,7 +37,7 @@ spec:
         factor: 2
         maxDuration: 3m
   ignoreDifferences:
-  - group: 
+  - group: ''
     kind: Secret
     name: aws-load-balancer-tls
     namespace: kube-system

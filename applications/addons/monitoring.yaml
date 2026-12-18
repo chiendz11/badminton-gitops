@@ -48,7 +48,7 @@ spec:
         factor: 2
         maxDuration: 3m
   ignoreDifferences:
-  - group: 
+  - group: ''
     kind: Secret
     name: monitoring-grafana
     namespace: monitoring
