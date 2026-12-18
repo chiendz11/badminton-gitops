@@ -4,3 +4,4 @@ resources:
 - default-deny.yaml
 - resource-quota.yaml
 - limit-range.yaml
+- migration-egress.yaml
