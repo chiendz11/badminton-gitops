@@ -19,6 +19,52 @@ spec:
             dashboards:
               enabled: true
               searchNamespace: ALL
+          additionalDataSources:
+          - name: Tempo
+            uid: badminton-tempo
+            type: tempo
+            access: proxy
+            url: http://tempo.monitoring.svc.cluster.local:3100
+            jsonData:
+              nodeGraph:
+                enabled: true
+              tracesToMetrics:
+                datasourceUid: prometheus
+        alertmanager:
+          alertmanagerSpec:
+            secrets:
+            - alertmanager-webhook
+          config:
+            global:
+              resolve_timeout: 5m
+            route:
+              receiver: webhook-default
+              group_by:
+              - alertname
+              - namespace
+              - service
+              group_wait: 30s
+              group_interval: 5m
+              repeat_interval: 4h
+              routes:
+              - matchers:
+                - severity="critical"
+                receiver: webhook-critical
+                group_wait: 10s
+                repeat_interval: 1h
+              - matchers:
+                - severity="warning"
+                receiver: webhook-default
+                repeat_interval: 4h
+            receivers:
+            - name: webhook-default
+              webhook_configs:
+              - url_file: /etc/alertmanager/secrets/alertmanager-webhook/url
+                send_resolved: true
+            - name: webhook-critical
+              webhook_configs:
+              - url_file: /etc/alertmanager/secrets/alertmanager-webhook/url
+                send_resolved: true
         prometheus:
           prometheusSpec:
             serviceMonitorSelectorNilUsesHelmValues: false

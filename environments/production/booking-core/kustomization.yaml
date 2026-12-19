@@ -33,6 +33,7 @@ configMapGenerator:
   - RABBITMQ_VHOST=/
   - PAYOS_RETURN_URL=https://chienqtdemodeploy.app/payments/return
   - PAYOS_CANCEL_URL=https://chienqtdemodeploy.app/payments/cancel
+  - OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo.monitoring.svc.cluster.local:4318/v1/traces
 generatorOptions:
   disableNameSuffixHash: false
 images:

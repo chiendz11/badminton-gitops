@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: badminton
 resources:
 - resources.yaml
+- tempo.yaml
 configMapGenerator:
 - name: local-prometheus
   files:
@@ -10,3 +11,6 @@ configMapGenerator:
 - name: local-grafana-datasources
   files:
   - datasources.yaml
+- name: local-tempo
+  files:
+  - tempo-config.yaml

@@ -81,3 +81,10 @@ spec:
     ports:
     - protocol: TCP
       port: 8080
+  - to:
+    - podSelector:
+        matchLabels:
+          app: tempo
+    ports:
+    - protocol: TCP
+      port: 4318

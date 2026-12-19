@@ -36,6 +36,7 @@ configMapGenerator:
   - AI_SERVICE_URL=http://ai-service:8000
   - UPSTREAM_TIMEOUT_MS=5000
   - AI_UPSTREAM_TIMEOUT_MS=45000
+  - OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo.monitoring.svc.cluster.local:4318/v1/traces
 generatorOptions:
   disableNameSuffixHash: false
 images:

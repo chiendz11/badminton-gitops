@@ -5,3 +5,4 @@ resources:
 - resource-quota.yaml
 - limit-range.yaml
 - migration-egress.yaml
+- telemetry-egress.yaml

@@ -15,6 +15,7 @@ resources:
 - addons/metrics-server.yaml
 - addons/argocd-image-updater.yaml
 - addons/monitoring.yaml
+- addons/tempo.yaml
 - addons/load-balancer.yaml
 - addons/external-dns.yaml
 - addons/cert-manager.yaml

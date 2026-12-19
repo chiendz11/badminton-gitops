@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tempo
+  namespace: badminton
+  labels:
+    badminton.io/part-of: badminton-local
+    app.kubernetes.io/name: tempo
+spec:
+  selector:
+    app: tempo
+  ports:
+  - name: http
+    port: 3100
+    targetPort: 3100
+  - name: otlp-grpc
+    port: 4317
+    targetPort: 4317
+  - name: otlp-http
+    port: 4318
+    targetPort: 4318
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tempo
+  namespace: badminton
+  labels:
+    badminton.io/part-of: badminton-local
+    app.kubernetes.io/name: tempo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tempo
+  template:
+    metadata:
+      labels:
+        app: tempo
+        app.kubernetes.io/name: tempo
+        badminton.io/part-of: badminton-local
+    spec:
+      containers:
+      - name: tempo
+        image: grafana/tempo:2.7.1
+        args:
+        - -config.file=/etc/tempo/tempo-config.yaml
+        ports:
+        - name: http
+          containerPort: 3100
+        - name: otlp-grpc
+          containerPort: 4317
+        - name: otlp-http
+          containerPort: 4318
+        volumeMounts:
+        - name: config
+          mountPath: /etc/tempo
+        - name: data
+          mountPath: /var/tempo
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: 300m
+            memory: 384Mi
+      volumes:
+      - name: config
+        configMap:
+          name: local-tempo
+      - name: data
+        emptyDir: {}
