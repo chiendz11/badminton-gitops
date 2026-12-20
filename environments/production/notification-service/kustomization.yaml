@@ -27,11 +27,11 @@ configMapGenerator:
   - CORS_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
   - SOCKET_ALLOWED_ORIGINS=https://chienqtdemodeploy.app,https://admin.chienqtdemodeploy.app
   - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
-  - RABBITMQ_ENDPOINT=amqps://b-bbb2a06d-37b0-4468-b102-c06ffcb2c30a.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_ENDPOINT=amqps://b-c825051e-4523-48af-80f4-db1e65088523.mq.ap-southeast-1.on.aws:5671
   - RABBITMQ_VHOST=/
 generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-notification-service
   newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/notification-service
-  newTag: v1.0.0
+  newTag: v1.1.0

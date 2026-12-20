@@ -29,16 +29,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /graphql
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /socket.io
         pathType: Prefix
         backend:
@@ -67,16 +67,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /graphql
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /socket.io
         pathType: Prefix
         backend:
@@ -105,16 +105,16 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /graphql
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
       - path: /socket.io
         pathType: Prefix
         backend:
@@ -143,9 +143,9 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: api-gateway
+            name: kong-gateway
             port:
-              number: 8081
+              number: 8000
   - host: mailpit.badminton.local
     http:
       paths:

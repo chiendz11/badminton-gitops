@@ -36,7 +36,7 @@ spec:
   - to:
     - podSelector:
         matchLabels:
-          app: api-gateway
+          app: kong-gateway
     ports:
     - protocol: TCP
-      port: 8081
+      port: 8000

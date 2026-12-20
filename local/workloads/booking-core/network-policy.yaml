@@ -20,6 +20,9 @@ spec:
           app: api-gateway
     - podSelector:
         matchLabels:
+          app: kong-gateway
+    - podSelector:
+        matchLabels:
           app: ai-service
     - podSelector:
         matchLabels:

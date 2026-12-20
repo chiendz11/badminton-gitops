@@ -35,7 +35,7 @@ spec:
           containerPort: 8080
         env:
         - name: API_GATEWAY_URL
-          value: http://api-gateway.badminton.svc.cluster.local:8081
+          value: http://kong-gateway.badminton.svc.cluster.local:8000
         - name: SOCIAL_URL
           value: http://social-service.badminton.svc.cluster.local:3000
         - name: NOTIFICATION_URL

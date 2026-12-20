@@ -29,17 +29,19 @@ configMapGenerator:
   - REDIS_HOST=master.badminton-prod-cache.97kxlf.apse1.cache.amazonaws.com
   - REDIS_PORT=6379
   - REDIS_TLS=true
-  - RABBITMQ_ENDPOINT=amqps://b-bbb2a06d-37b0-4468-b102-c06ffcb2c30a.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_ENDPOINT=amqps://b-c825051e-4523-48af-80f4-db1e65088523.mq.ap-southeast-1.on.aws:5671
   - RABBITMQ_VHOST=/
   - PAYOS_RETURN_URL=https://chienqtdemodeploy.app/payments/return
   - PAYOS_CANCEL_URL=https://chienqtdemodeploy.app/payments/cancel
   - OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo.monitoring.svc.cluster.local:4318/v1/traces
+  - PAYMENT_ATTEMPT_TTL_SECONDS=900
+  - UNPAID_BOOKING_EXPIRY_POLL_MS=15000
 generatorOptions:
   disableNameSuffixHash: false
 images:
 - name: badminton-booking-core
   newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/booking-core
-  newTag: v1.0.0
+  newTag: v1.1.0
 - name: badminton-booking-core-migrations
   newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/booking-core-migrations
   newTag: v1.0.0

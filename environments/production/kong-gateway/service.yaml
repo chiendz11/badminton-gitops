@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kong-gateway
+  namespace: badminton
+  labels: &id001
+    app: kong-gateway
+    app.kubernetes.io/component: gateway
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /status/ready
+    alb.ingress.kubernetes.io/healthcheck-port: '8100'
+spec:
+  type: ClusterIP
+  selector: *id001
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+  - name: status
+    port: 8100
+    targetPort: status

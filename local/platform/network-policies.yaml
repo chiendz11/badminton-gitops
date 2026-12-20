@@ -8,7 +8,7 @@ spec:
     matchExpressions:
     - key: app
       operator: In
-      values: ["web", "admin", "api-gateway", "keycloak"]
+      values: ["web", "admin", "api-gateway", "kong-gateway", "keycloak"]
   ingress:
   - {}
 ---
@@ -54,6 +54,9 @@ spec:
     - podSelector:
         matchLabels:
           app: api-gateway
+    - podSelector:
+        matchLabels:
+          app: kong-gateway
     - podSelector:
         matchLabels:
           app: keycloak

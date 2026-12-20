@@ -32,7 +32,9 @@ configMapGenerator:
   - STORAGE_UPSTREAM_TIMEOUT_MS=15000
   - SOCIAL_UPSTREAM_TIMEOUT_MS=5000
   - NOTIFICATION_UPSTREAM_TIMEOUT_MS=5000
-  - RATE_LIMIT_ENABLED=true
+  - RATE_LIMIT_ENABLED=false
+  - BEHIND_API_GATEWAY=true
+  - BFF_ONLY=true
   - AI_SERVICE_URL=http://ai-service:8000
   - UPSTREAM_TIMEOUT_MS=5000
   - AI_UPSTREAM_TIMEOUT_MS=45000
@@ -42,4 +44,4 @@ generatorOptions:
 images:
 - name: badminton-api-gateway
   newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/api-gateway
-  newTag: v1.0.0
+  newTag: v1.1.0

@@ -24,7 +24,7 @@ configMapGenerator:
   - IDENTITY_INTERNAL_URL=http://identity-service:3000
   - IDENTITY_JWKS_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/certs
   - IDENTITY_TOKEN_URL=http://keycloak:8080/realms/badminton/protocol/openid-connect/token
-  - RABBITMQ_ENDPOINT=amqps://b-bbb2a06d-37b0-4468-b102-c06ffcb2c30a.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_ENDPOINT=amqps://b-c825051e-4523-48af-80f4-db1e65088523.mq.ap-southeast-1.on.aws:5671
   - RABBITMQ_VHOST=/
 generatorOptions:
   disableNameSuffixHash: false

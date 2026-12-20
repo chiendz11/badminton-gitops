@@ -40,4 +40,4 @@ generatorOptions:
 images:
 - name: badminton-ai-service
   newName: 805751387723.dkr.ecr.ap-southeast-1.amazonaws.com/badminton-prod/ai-service
-  newTag: v1.0.0
+  newTag: v1.1.0

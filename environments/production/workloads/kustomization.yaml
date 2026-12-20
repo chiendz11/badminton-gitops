@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../keycloak
 - ../api-gateway
+- ../kong-gateway
 - ../identity-service
 - ../booking-core
 - ../content-service

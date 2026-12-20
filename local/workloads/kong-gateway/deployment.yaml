@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kong-gateway
+  namespace: badminton
+  labels:
+    app: kong-gateway
+    badminton.io/part-of: badminton-local
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kong-gateway
+  template:
+    metadata:
+      labels:
+        app: kong-gateway
+        badminton.io/part-of: badminton-local
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8100"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: kong-gateway
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: kong
+        image: kong:3.8
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh", "-c", "rm -rf /tmp/kong/sockets && exec /docker-entrypoint.sh kong docker-start"]
+        ports:
+        - name: http
+          containerPort: 8000
+        - name: status
+          containerPort: 8100
+        env:
+        - name: KONG_NGINX_WORKER_PROCESSES
+          value: "2"
+        - name: KONG_DATABASE
+          value: "off"
+        - name: KONG_DECLARATIVE_CONFIG
+          value: /etc/kong/kong.yml
+        - name: KONG_PREFIX
+          value: /tmp/kong
+        - name: KONG_PROXY_LISTEN
+          value: "0.0.0.0:8000"
+        - name: KONG_ADMIN_LISTEN
+          value: "off"
+        - name: KONG_STATUS_LISTEN
+          value: "0.0.0.0:8100"
+        - name: KONG_ROUTER_FLAVOR
+          value: traditional_compatible
+        - name: KONG_TRUSTED_IPS
+          value: "0.0.0.0/0,::/0"
+        - name: KONG_REAL_IP_HEADER
+          value: X-Forwarded-For
+        - name: KONG_REAL_IP_RECURSIVE
+          value: "on"
+        - name: KONG_TRACING_INSTRUMENTATIONS
+          value: all
+        - name: KONG_TRACING_SAMPLING_RATE
+          value: "1.0"
+        - name: KONG_NGINX_HTTP_CLIENT_MAX_BODY_SIZE
+          value: 14m
+        - name: KONG_PROXY_ACCESS_LOG
+          value: /dev/stdout
+        - name: KONG_PROXY_ERROR_LOG
+          value: /dev/stderr
+        - name: KONG_ADMIN_ACCESS_LOG
+          value: "off"
+        - name: KONG_ADMIN_ERROR_LOG
+          value: /dev/stderr
+        startupProbe:
+          httpGet:
+            path: /status/ready
+            port: status
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /status/ready
+            port: status
+          periodSeconds: 5
+          timeoutSeconds: 2
+        livenessProbe:
+          httpGet:
+            path: /status
+            port: status
+          periodSeconds: 10
+          timeoutSeconds: 2
+        resources:
+          requests:
+            cpu: 100m
+            memory: 192Mi
+          limits:
+            cpu: "1"
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: kong-config
+          mountPath: /etc/kong
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: kong-config
+        configMap:
+          name: kong-declarative-config
+      - name: tmp
+        emptyDir: {}

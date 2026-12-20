@@ -17,12 +17,7 @@ spec:
           kubernetes.io/metadata.name: monitoring
     - podSelector:
         matchLabels:
-          app: web
-    - podSelector:
-        matchLabels:
-          app: admin
-    - ipBlock:
-        cidr: 10.30.0.0/16
+          app: kong-gateway
     ports:
     - protocol: TCP
       port: 8081
@@ -56,45 +51,10 @@ spec:
   - to:
     - podSelector:
         matchLabels:
-          app: commerce-service
-    ports:
-    - protocol: TCP
-      port: 3000
-  - to:
-    - podSelector:
-        matchLabels:
-          app: social-service
-    ports:
-    - protocol: TCP
-      port: 3000
-  - to:
-    - podSelector:
-        matchLabels:
-          app: content-service
-    ports:
-    - protocol: TCP
-      port: 3000
-  - to:
-    - podSelector:
-        matchLabels:
-          app: notification-service
-    ports:
-    - protocol: TCP
-      port: 3000
-  - to:
-    - podSelector:
-        matchLabels:
           app: storage-service
     ports:
     - protocol: TCP
       port: 3000
-  - to:
-    - podSelector:
-        matchLabels:
-          app: ai-service
-    ports:
-    - protocol: TCP
-      port: 8000
   - to:
     - ipBlock:
         cidr: 10.30.0.0/16
@@ -108,3 +68,10 @@ spec:
     ports:
     - protocol: TCP
       port: 8080
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+    ports:
+    - protocol: TCP
+      port: 4318

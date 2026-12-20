@@ -5,6 +5,7 @@ resources:
 - ../../../local/workloads/booking-core
 - ../../../local/workloads/ai-service
 - ../../../local/workloads/api-gateway
+- ../../../local/workloads/kong-gateway
 - ../../../local/workloads/content-service
 - ../../../local/workloads/identity-service
 - ../../../local/workloads/social-service

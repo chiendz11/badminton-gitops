@@ -1,0 +1,652 @@
+_format_version: "3.0"
+_transform: true
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - https://web.badminton.local
+        - https://badminton.local
+        - https://admin.badminton.local
+        - http://localhost:5173
+        - http://localhost:5174
+        - http://127.0.0.1:5173
+        - http://127.0.0.1:5174
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Content-Type
+        - Authorization
+        - X-Request-Id
+        - Idempotency-Key
+        - x-client-id
+      exposed_headers:
+        - X-Request-Id
+        - X-RateLimit-Limit-Minute
+        - X-RateLimit-Remaining-Minute
+        - Retry-After
+      credentials: true
+      max_age: 3600
+      preflight_continue: false
+  - name: correlation-id
+    config:
+      header_name: X-Request-Id
+      generator: uuid
+      echo_downstream: true
+  - name: prometheus
+    config:
+      status_code_metrics: true
+      latency_metrics: true
+      bandwidth_metrics: true
+      upstream_health_metrics: true
+  - name: opentelemetry
+    config:
+      traces_endpoint: http://tempo:4318/v1/traces
+      header_type: w3c
+
+upstreams:
+  - name: bff-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: api-gateway:8081
+        weight: 100
+  - name: booking-core-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: booking-core:3000
+        weight: 100
+  - name: identity-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: identity-service:8084
+        weight: 100
+  - name: social-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: social-service:3000
+        weight: 100
+  - name: commerce-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: commerce-service:3000
+        weight: 100
+  - name: content-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: content-service:3001
+        weight: 100
+  - name: notification-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: notification-service:3000
+        weight: 100
+  - name: storage-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: storage-service:3000
+        weight: 100
+  - name: ai-upstream
+    healthchecks:
+      active:
+        type: http
+        http_path: /health/live
+        healthy:
+          interval: 15
+          successes: 1
+        unhealthy:
+          interval: 10
+          http_failures: 3
+          timeouts: 3
+      passive:
+        unhealthy:
+          http_failures: 5
+          tcp_failures: 3
+          timeouts: 3
+          http_statuses: [502, 503, 504]
+    targets:
+      - target: ai-service:8000
+        weight: 100
+
+services:
+  - name: gateway-health
+    host: bff-upstream
+    port: 8081
+    routes:
+      - name: gateway-health-ready
+        paths:
+          - /health/ready
+          - /health/live
+        methods:
+          - GET
+        strip_path: false
+        plugins:
+          - name: request-termination
+            config:
+              status_code: 200
+              content_type: application/json
+              body: '{"status":"ready","gateway":"kong"}'
+
+  - name: bff-service
+    host: bff-upstream
+    port: 8081
+    protocol: http
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: bff-graphql
+        paths:
+          - /graphql
+        strip_path: false
+        regex_priority: 500
+      - name: bff-user
+        paths:
+          - /api/user
+        strip_path: false
+        regex_priority: 400
+      - name: bff-booking-static
+        paths:
+          - /api/booking/pending
+          - /api/booking/check-available-courts
+          - /api/booking/create-fixed-bookings
+        strip_path: false
+        regex_priority: 400
+      - name: bff-booking-list
+        paths:
+          - ~/api/booking/bookings$
+        methods:
+          - GET
+        strip_path: false
+        regex_priority: 300
+      - name: bff-booking-status
+        paths:
+          - ~/api/booking/[A-Za-z0-9_-]+/status$
+        methods:
+          - GET
+        strip_path: false
+        regex_priority: 300
+      - name: bff-booking-mutate
+        paths:
+          - ~/api/booking/[A-Za-z0-9_-]+$
+        methods:
+          - PATCH
+          - DELETE
+        strip_path: false
+        regex_priority: 200
+
+  - name: booking-core-payos-webhook
+    host: booking-core-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1/payments/payos/webhook
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 0
+    plugins:
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 1
+      - name: request-transformer
+        config:
+          remove:
+            headers:
+              - Authorization
+    routes:
+      - name: payos-booking-webhook
+        paths:
+          - ~/api/booking/payments/payos/webhook$
+        methods:
+          - POST
+        strip_path: true
+        regex_priority: 500
+
+  - name: booking-core-sub-webhook
+    host: booking-core-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1/subscriptions/payos/webhook
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 0
+    plugins:
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 1
+      - name: request-transformer
+        config:
+          remove:
+            headers:
+              - Authorization
+    routes:
+      - name: payos-subscription-webhook
+        paths:
+          - ~/api/booking/subscriptions/payos/webhook$
+        methods:
+          - POST
+        strip_path: true
+        regex_priority: 500
+
+  - name: booking-core-rest
+    host: booking-core-upstream
+    port: 3000
+    protocol: http
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: booking-core-v1
+        paths:
+          - ~/api/booking/(?<rest>(?:pass-posts|bookings/.+|payments(?:/.*)?|centers/.+|partner-applications(?:/.*)?|subscription-plans(?:/.*)?|subscriptions(?:/.*)?|ad-campaigns(?:/.*)?|revenue/b2b|disputes(?:/.*)?|social-sessions(?:/.*)?))$
+        strip_path: false
+        regex_priority: 100
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /api/v1/$(uri_captures['rest'])
+
+  - name: identity-auth
+    host: identity-upstream
+    port: 8084
+    protocol: http
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 1
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 30
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: identity-auth-route
+        paths:
+          - /api/auth
+        strip_path: false
+
+  - name: identity-management
+    host: identity-upstream
+    port: 8084
+    protocol: http
+    path: /api/v1
+    connect_timeout: 5000
+    read_timeout: 10000
+    write_timeout: 10000
+    retries: 1
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: identity-management-route
+        paths:
+          - /api/identity
+        strip_path: true
+
+  - name: social-rest
+    host: social-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1
+    connect_timeout: 5000
+    read_timeout: 5000
+    write_timeout: 5000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: social-rest-route
+        paths:
+          - /api/social
+        strip_path: true
+
+  - name: commerce-rest
+    host: commerce-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1
+    connect_timeout: 5000
+    read_timeout: 5000
+    write_timeout: 5000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: commerce-rest-route
+        paths:
+          - /api/commerce
+        strip_path: true
+
+  - name: content-rest
+    host: content-upstream
+    port: 3001
+    protocol: http
+    path: /content
+    connect_timeout: 5000
+    read_timeout: 5000
+    write_timeout: 5000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: content-rest-route
+        paths:
+          - /api/content
+        strip_path: true
+
+  - name: notification-rest
+    host: notification-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1/notifications
+    connect_timeout: 5000
+    read_timeout: 5000
+    write_timeout: 5000
+    retries: 2
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 300
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: notification-rest-route
+        paths:
+          - /api/notifications
+        strip_path: true
+
+  - name: storage-rest
+    host: storage-upstream
+    port: 3000
+    protocol: http
+    path: /api/v1
+    connect_timeout: 5000
+    read_timeout: 15000
+    write_timeout: 15000
+    retries: 1
+    plugins:
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 12
+      - name: rate-limiting
+        config:
+          minute: 30
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: storage-rest-route
+        paths:
+          - /api/storage
+        strip_path: true
+
+  - name: ai-conversations
+    host: ai-upstream
+    port: 8000
+    protocol: http
+    connect_timeout: 5000
+    read_timeout: 45000
+    write_timeout: 45000
+    retries: 0
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 30
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: ai-conversations-route
+        paths:
+          - /api/conversations
+        strip_path: false
+        response_buffering: false
+
+  - name: ai-bookings
+    host: ai-upstream
+    port: 8000
+    protocol: http
+    path: /api/bookings
+    connect_timeout: 5000
+    read_timeout: 45000
+    write_timeout: 45000
+    retries: 0
+    plugins:
+      - name: rate-limiting
+        config:
+          minute: 30
+          limit_by: ip
+          policy: redis
+          redis:
+            host: redis
+            port: 6379
+            ssl: false
+            timeout: 2000
+          fault_tolerant: true
+    routes:
+      - name: ai-bookings-route
+        paths:
+          - /api/ai/bookings
+        strip_path: true
