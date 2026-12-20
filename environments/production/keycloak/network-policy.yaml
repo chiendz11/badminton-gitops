@@ -45,6 +45,15 @@ spec:
     - protocol: TCP
       port: 8080
   - from:
+    - podSelector:
+        matchLabels:
+          app: keycloak
+    ports:
+    - protocol: TCP
+      port: 7800
+    - protocol: TCP
+      port: 57800
+  - from:
     - namespaceSelector:
         matchLabels:
           kubernetes.io/metadata.name: monitoring
@@ -52,6 +61,15 @@ spec:
     - protocol: TCP
       port: 9000
   egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: keycloak
+    ports:
+    - protocol: TCP
+      port: 7800
+    - protocol: TCP
+      port: 57800
   - to:
     - namespaceSelector:
         matchLabels:
