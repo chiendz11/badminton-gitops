@@ -396,7 +396,7 @@ services:
     routes:
       - name: booking-core-v1
         paths:
-          - ~/api/booking/(?<rest>(?:pass-posts|bookings/.+|payments(?:/.*)?|centers/.+|partner-applications(?:/.*)?|subscription-plans(?:/.*)?|subscriptions(?:/.*)?|ad-campaigns(?:/.*)?|revenue/b2b|disputes(?:/.*)?|social-sessions(?:/.*)?))$
+          - ~/api/booking/(?<rest>(?:pass-posts(?:/.*)?|bookings/.+|payments(?:/.*)?|centers(?:/.*)?|partner-applications(?:/.*)?|subscription-plans(?:/.*)?|subscriptions(?:/.*)?|ad-campaigns(?:/.*)?|revenue/b2b|disputes(?:/.*)?|social-sessions(?:/.*)?))$
         strip_path: false
         regex_priority: 100
         plugins:
