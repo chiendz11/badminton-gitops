@@ -9,7 +9,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:805751387723:certificate/29129099-ca0b-4026-ba9b-98aeac8edcf6
-    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:ap-southeast-1:805751387723:regional/webacl/badminton-prod-edge-waf/3d9d749e-3710-43d8-bacf-c6a670f1b78a
+    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:ap-southeast-1:805751387723:regional/webacl/badminton-prod-edge-waf/d3880bc9-e108-4ef9-96d4-a7caf9ce54e6
     alb.ingress.kubernetes.io/healthcheck-path: /health/ready
     alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=120,routing.http.drop_invalid_header_fields.enabled=true
     external-dns.alpha.kubernetes.io/hostname: chienqtdemodeploy.app,admin.chienqtdemodeploy.app,auth.chienqtdemodeploy.app

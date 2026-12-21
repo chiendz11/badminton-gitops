@@ -31,7 +31,7 @@ configMapGenerator:
   - BOOKING_CORE_URL=http://booking-core:3000
   - BOOKING_CORE_INTERNAL_URL=http://booking-core:3000
   - SOCKET_IO_REDIS_ADAPTER_ENABLED=true
-  - RABBITMQ_ENDPOINT=amqps://b-c825051e-4523-48af-80f4-db1e65088523.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_ENDPOINT=amqps://b-d2c59d21-74ae-47d2-a292-0ba3f18dd3c6.mq.ap-southeast-1.on.aws:5671
   - RABBITMQ_VHOST=/
   - MEILI_URL=http://meilisearch:7700
 generatorOptions:

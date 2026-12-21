@@ -28,7 +28,7 @@ configMapGenerator:
   - REDIS_HOST=master.badminton-prod-cache.97kxlf.apse1.cache.amazonaws.com
   - REDIS_PORT=6379
   - REDIS_TLS=true
-  - RABBITMQ_ENDPOINT=amqps://b-c825051e-4523-48af-80f4-db1e65088523.mq.ap-southeast-1.on.aws:5671
+  - RABBITMQ_ENDPOINT=amqps://b-d2c59d21-74ae-47d2-a292-0ba3f18dd3c6.mq.ap-southeast-1.on.aws:5671
   - RABBITMQ_VHOST=/
 generatorOptions:
   disableNameSuffixHash: false
